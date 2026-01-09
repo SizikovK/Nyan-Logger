@@ -27,7 +27,7 @@ CreateFile()     хз
 
 T - Time
 F - File Name
-L - tipe level 
+L - log level 
 M - Message
 t - Thread id
 f - function name
@@ -71,7 +71,7 @@ format - формат вывода
 Все последующие вычисления будут записывать результат в переменную result и уже она будет подаваться на вывод
 
 Функция вывода сообщения
-log(level, message, output)
+log(level, message, file, line)
 
 level - уровень логирования (DEBUG, INFO, WARNING, ERROR, FATAL)
 output - куда выводить, в файл или в консоль
@@ -80,16 +80,16 @@ output - куда выводить, в файл или в консоль
 
 Loger log(формат строки)
 
-setOutputType(__TYPE__) FILE / LINE
-setOutputFile(__PATH__)
-setFormat(__FORMAT__) в виде строки "%T [%F/%L] %M"  ну типо так (пример из примера)
+setOutputType(type) FILE / LINE
+setOutputPath(new_output_path)
+setFormat(new_format) в виде строки "%T [%F/%L] %M"  ну типо так (пример из примера)
 
 Сами сообщения
-logDebug(__MESSAGE__)
-logInfo(__MESSAGE__)
-logWarning(__MESSAGE__)
-logError(__MESSAGE__)
-logFatal(__MESSAGE__)
+logDebug(message)
+logInfo(message)
+logWarning(message)
+logError(message)
+logFatal(message)
 
 ## ===== Для глобального логера =====
 
@@ -97,16 +97,16 @@ logFatal(__MESSAGE__)
 globalLogerObject(дефолтный формат строки)
 
 
-GLsetOutputType(__TYPE__) FILE / LINE
-GLsetOutputFile(__PATH__)
-GLsetFormat(__FORMAT__) в виде строки "%T [%F/%L] %M"  ну типо так (пример из примера)
+GLsetOutputType(type) FILE / LINE 
+GLsetOutputPath(new_output_path)
+GLsetFormat(new_format) в виде строки "%T [%F/%L] %M"  ну типо так (пример из примера)
 
 Сами сообщения
-GLlogDebug(__MESSAGE__)
-GLlogInfo(__MESSAGE__)
-GLlogWarning(__MESSAGE__)
-GLlogError(__MESSAGE__)
-GLlogFatal(__MESSAGE__)
+GLlogDebug(message)
+GLlogInfo(message)
+GLlogWarning(message)
+GLlogError(message)
+GLlogFatal(message)
 
 
 
