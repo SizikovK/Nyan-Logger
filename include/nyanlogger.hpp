@@ -2,46 +2,55 @@
 #define NYAN_LOGGER_HPP
 
 #include <iostream>
+#include <fstream>
+#include <filesystem>
 
+namespace fs = std::filesystem;
 
 namespace nyan_log {
 
     enum Log_Levels { DEBUG, INFO, WARNING, ERROR, FATAL };
-    enum Output_Type { FILE, LINE };
+    enum Output_Type { FILE, LINE, ALL };
 
     class Logger {
+    private:
+        // Generate File Name
+        std::string generate_file_name();
+
+        // Write to file
+        void write_to_file(const std::string& message);
+
+        // Write to line
+        void write_to_line(const std::string& message);
+
     public:
+        // Default constructor
+        Logger() = default;
 
-        // Конструктор по умолчанию
-        Logger();
+        // Constructor: Output to LINE
+        Logger(const std::string& new_format, Output_Type type);
 
-        // LINE: путь не нужен
-        Logger(const std::string& new_format, Output_Type new_type) 
-            : format_(new_format), type_(new_type) {
-            if (new_type != LINE) {
-                throw std::invalid_argument("Use Logger(format, FILE, path) for FILE output");
-            }
-        }
+        // Constructorр: Output to FILE
+        Logger(const std::string& new_format, Output_Type type, const std::string& dir);
 
-        // FILE: путь обязателен
-        Logger(const std::string& new_format, Output_Type new_type, const std::string& new_output_path)
-            : format_(new_format), type_(new_type), output_path_(new_output_path) {
-            if (new_type != FILE) {
-                throw std::invalid_argument("Use Logger(format, LINE) for LINE output");
-            }
-        }
+        // Destructor
+        ~Logger() = default;
 
-        void log(Log_Levels level, const std::string message, const char* file, int line_number);
 
+        // Пишет в файл или в консоль в зависимости от типа ввода
+        void log(const Log_Levels& level, const std::string& message, const char* file, const int& line_number);
+
+        // Задает новый формат сообщения
         void set_fromat(std::string new_format);
 
+        // Задает новый тип ввода (в файл или в консоль)
         void set_output_type(Output_Type new_type);
 
-        void set_output_path(const std::string& new_output_path);
-        
+        // Задает новый путь ввода (принимает строку в виде [что-то]/path)
+        // если [что-то]/path не /logs создаст новую директорию /logs
+        void set_output_path(const std::string& new_path);
+           
     private:
-        std::string message_;
-
         // T - Time
         // D - Date
         // F - File Name
@@ -54,13 +63,16 @@ namespace nyan_log {
         //[18:33:32.231] [main/DEBUG] Hello world
         std::string format_ = "[%T] [%f/%L]: %M\n";  // <- default format
         Log_Levels level_ = DEBUG;                   // <- default level
-        Output_Type type_ = LINE;                    // <- default type
-        std::string output_path_;                    // <- default path
+
+        Output_Type type_ = LINE;
+        std::ostream* line_out_ = &std::cout;
+        std::ofstream file_;
     };
 
-    // <-- File Type -->
+    // <-- Output Type -->
     #define LINE nyan_log::LINE
     #define FILE nyan_log::FILE
+    #define ALL nyan_log::ALL
 
     // <-- Log Level -->
     #define DEBUG nyan_log::DEBUG

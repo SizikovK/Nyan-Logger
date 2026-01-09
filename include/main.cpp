@@ -1,15 +1,9 @@
 #include "nyanlogger.hpp"
 
-//using namespace Nyan_Logger;
+using namespace nyan_log;
 
 int main() {
     
-    nyan_log::Logger log(" ", LINE, " ");
+    Logger log(" ", LINE, " ");
 }
 
-
-/*
-
-
-
-*/
