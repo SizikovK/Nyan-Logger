@@ -36,11 +36,14 @@ namespace nyan_log {
         void set_fromat(std::string new_format);
 
         void set_output_type(Output_Type new_type);
+
+        void set_output_path(const std::string& new_output_path);
         
     private:
         std::string message_;
 
         // T - Time
+        // D - Date
         // F - File Name
         // L - log level 
         // M - Message
@@ -83,7 +86,7 @@ namespace nyan_log {
 
     Logger global_logger("[%T] [%f/%L]: %M\n", LINE);
 
-    // <-- Log Message -->
+    // <-- Global Log Message -->
     #define glog_msg(level, message) global_loger.log(level, message, __FILE__, __LINE__)
 
     #define glog_debug(message) global_loger.log(DEBUG, message, __FILE__, __LINE__)
@@ -91,6 +94,11 @@ namespace nyan_log {
     #define glog_warn(message) global_loger.log(WARNING, message, __FILE__, __LINE__)
     #define glog_error(message) global_loger.log(ERROR, message, __FILE__, __LINE__)
     #define glog_fatal(message) global_loger.log(FATAL, message, __FILE__, __LINE__)
+
+    // <-- Global log Utilites -->
+    #define set_global_format(new_format) global_loger.set_fromat(new_format)
+    #define set_global_output_type(new_type) global_loger.set_output_type(new_type)
+    #define set_global_output_path(new_path) global_loger.set_output_path(new_path)
 
 } // namespace nyan_log
 
