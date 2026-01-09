@@ -1,9 +1,13 @@
 #include "nyanlogger.hpp"
 #include <ctime>
 #include <stdexcept>
+#include <filesystem>
+#include <fstream>
+
 
 using namespace nyan_log;
-using namespace std;
+namespace fs = std::filesystem;
+//using namespace std;
 
 // Generate File Name
 std::string Logger::generate_file_name() {
@@ -27,6 +31,29 @@ void Logger::write_to_line(const std::string& message) {
     (*line_out_) << message;
     line_out_->flush();
 }
+
+// Checking for correct format
+bool Logger::check_format(const std::string& format) {
+    const std::string tokens = "TDFLMtf#%";
+
+    for(int i = 0; i < format.size(); ++i) {
+        if(format[i] != '%') continue;
+        if(i + 1 >= format.size()) return false;
+
+        char spec = format[i + 1];
+
+        if(spec == '%') {
+            ++i;
+            continue;
+        }
+
+        if(tokens.find(spec) == std::string::npos) return false;
+
+        ++i;
+    }
+    return true;
+}
+
 
 // Constructor: Output to LINE
 Logger::Logger(const std::string& new_format, Output_Type type) 
@@ -61,22 +88,22 @@ void Logger::log(const Log_Levels& level, const std::string& message, const char
     if(type_ == FILE || type_ == ALL) write_to_file(message);
 }
 
-// Задает новый формат сообщения
+// Set new message format
 void Logger::set_fromat(std::string new_format) {
-    
+    if(!check_format(new_format)) {
+        throw std::invalid_argument("Use correct tokens after %: T, D, F, L, M, t, f, #");
+    }
     format_ = new_format;
 }
 
-// Задает новый тип ввода (в файл или в консоль)
+// Set new output time (FILE, LINE, ALL(FILE & LINE))
 void Logger::set_output_type(Output_Type new_type) {
-
+    if(new_type != LINE || new_type != FILE || new_type != ALL) {
+        throw std::invalid_argument("Use FILE / LINE / ALL");
+    }
+    type_ = new_type;
 }
 
-// Задает новый путь ввода (принимает строку в виде [что-то]/path)
-// если [что-то]/path не /logs создаст новую директорию /logs
-void Logger::set_output_path(const std::string& new_path) {
-
-}
 
 int main() {
     Logger logfile(" ", FILE, "../logs/");

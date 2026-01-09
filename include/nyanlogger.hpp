@@ -2,10 +2,6 @@
 #define NYAN_LOGGER_HPP
 
 #include <iostream>
-#include <fstream>
-#include <filesystem>
-
-namespace fs = std::filesystem;
 
 namespace nyan_log {
 
@@ -23,7 +19,7 @@ namespace nyan_log {
         // Write to line
         void write_to_line(const std::string& message);
 
-        // 
+        // Checking for correct format
         bool check_format(const std::string& format);
 
     public:
@@ -40,18 +36,14 @@ namespace nyan_log {
         ~Logger() = default;
 
 
-        // Пишет в файл или в консоль в зависимости от типа ввода
+        // Writes to a file or to the console depending on the input type
         void log(const Log_Levels& level, const std::string& message, const char* file, const int& line_number);
 
-        // Задает новый формат сообщения
+        // Set new message format
         void set_fromat(std::string new_format);
 
-        // Задает новый тип ввода (в файл или в консоль)
+        // Set new output time (FILE, LINE, ALL(FILE & LINE))
         void set_output_type(Output_Type new_type);
-
-        // Задает новый путь ввода (принимает строку в виде [что-то]/path)
-        // если [что-то]/path не /logs создаст новую директорию /logs
-        void set_output_path(const std::string& new_path);
            
     private:
         // T - Time
@@ -118,4 +110,4 @@ namespace nyan_log {
 } // namespace nyan_log
 
 
-#endif // nyan_log_HPP
+#endif // NYAN_LOGGER_HPP
