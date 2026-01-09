@@ -61,6 +61,23 @@ void Logger::log(const Log_Levels& level, const std::string& message, const char
     if(type_ == FILE || type_ == ALL) write_to_file(message);
 }
 
+// Задает новый формат сообщения
+void Logger::set_fromat(std::string new_format) {
+    
+    format_ = new_format;
+}
+
+// Задает новый тип ввода (в файл или в консоль)
+void Logger::set_output_type(Output_Type new_type) {
+
+}
+
+// Задает новый путь ввода (принимает строку в виде [что-то]/path)
+// если [что-то]/path не /logs создаст новую директорию /logs
+void Logger::set_output_path(const std::string& new_path) {
+
+}
+
 int main() {
     Logger logfile(" ", FILE, "../logs/");
     Logger logline(" ", LINE);

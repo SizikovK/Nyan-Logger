@@ -23,6 +23,9 @@ namespace nyan_log {
         // Write to line
         void write_to_line(const std::string& message);
 
+        // 
+        bool check_format(const std::string& format);
+
     public:
         // Default constructor
         Logger() = default;
