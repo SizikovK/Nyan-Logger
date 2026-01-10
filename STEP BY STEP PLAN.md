@@ -35,7 +35,7 @@ generateDate() для даты
 - \# - Line number
 
 ### Пример:
-- **Сообщение:** [Jan  9 2026 | 18:33:32.231] [main/DEBUG] Hello world yooooooooooooooooo
+- **Сообщение:** [Jan  9 2026 | 18:33:32] [main/DEBUG] Hello world yooooooooooooooooo
 - **Формат:** "%D | %T [%F/%L] %M"
 
 #
@@ -43,7 +43,7 @@ generateDate() для даты
 - **Формат:** "%# [%F/%L] %M"
 
 #
-- **Сообщение:** [135] [main/DEBUG] [foo] Hello world yooooooooooooooooo [18:33:32.231]
+- **Сообщение:** [135] [main/DEBUG] [foo] Hello world yooooooooooooooooo [18:33:32]
 - **Формат:** "%# [%F/%L] [%f] %M [%T]"
 
 

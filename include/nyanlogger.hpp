@@ -2,11 +2,14 @@
 #define NYAN_LOGGER_HPP
 
 #include <iostream>
+#include <fstream>
+
+
 
 namespace nyan_log {
 
     enum Log_Levels { DEBUG, INFO, WARNING, ERROR, FATAL };
-    enum Output_Type { FILE, LINE, ALL };
+    enum class Output_Type { FILE, LINE, ALL };
 
     class Logger {
     private:
@@ -21,6 +24,10 @@ namespace nyan_log {
 
         // Checking for correct format
         bool check_format(const std::string& format);
+
+        // Create full message
+        std::string log_formatting(Log_Levels level, const std::string &message, 
+            const char *file, int line, const char* func);
 
     public:
         // Default constructor
@@ -37,7 +44,8 @@ namespace nyan_log {
 
 
         // Writes to a file or to the console depending on the input type
-        void log(const Log_Levels& level, const std::string& message, const char* file, const int& line_number);
+        void log(Log_Levels level, const std::string& message, 
+            const char* file, int line, const char* func);
 
         // Set new message format
         void set_fromat(std::string new_format);
@@ -55,19 +63,14 @@ namespace nyan_log {
         // f - function name
         // # - Line number
 
-        //[18:33:32.231] [main/DEBUG] Hello world
+        //[18:33:32] [main/DEBUG] Hello world
         std::string format_ = "[%T] [%f/%L]: %M\n";  // <- default format
         Log_Levels level_ = DEBUG;                   // <- default level
 
-        Output_Type type_ = LINE;
+        Output_Type type_ = Output_Type::LINE;
         std::ostream* line_out_ = &std::cout;
         std::ofstream file_;
     };
-
-    // <-- Output Type -->
-    #define LINE nyan_log::LINE
-    #define FILE nyan_log::FILE
-    #define ALL nyan_log::ALL
 
     // <-- Log Level -->
     #define DEBUG nyan_log::DEBUG
@@ -80,32 +83,31 @@ namespace nyan_log {
     /* <======= HANDMADE LOGER OBJECT =======> */
 
     // <-- Log Message -->
-    #define log_msg(loger, level, message) loger.log(level, message, __FILE__, __LINE__)
+    #define log_msg(loger, level, message) loger.log(level, message, __FILE__, __LINE__, __func__)
 
-    #define log_debug(loger, message) loger.log(DEBUG, message, __FILE__, __LINE__)
-    #define log_info(loger, message) loger.log(INFO, message, __FILE__, __LINE__)
-    #define log_warn(loger, message) loger.log(WARNING, message, __FILE__, __LINE__)
-    #define log_error(loger, message) loger.log(ERROR, message, __FILE__, __LINE__)
-    #define log_fatal(loger, message) loger.log(FATAL, message, __FILE__, __LINE__)
+    #define log_debug(loger, message) loger.log(DEBUG, message, __FILE__, __LINE__, __func__)
+    #define log_info(loger, message) loger.log(INFO, message, __FILE__, __LINE__, __func__)
+    #define log_warn(loger, message) loger.log(WARNING, message, __FILE__, __LINE__, __func__)
+    #define log_error(loger, message) loger.log(ERROR, message, __FILE__, __LINE__, __func__)
+    #define log_fatal(loger, message) loger.log(FATAL, message, __FILE__, __LINE__, __func__)
 
 
     /* <======= GLOBAL LOGER OBJECT =======> */
 
-    Logger global_logger("[%T] [%f/%L]: %M\n", LINE);
+    Logger global_logger("[%T] [%f/%L]: %M\n", Output_Type::LINE);
 
     // <-- Global Log Message -->
-    #define glog_msg(level, message) global_loger.log(level, message, __FILE__, __LINE__)
+    #define glog_msg(level, message) global_loger.log(level, message, __FILE__, __LINE__, __func__)
 
-    #define glog_debug(message) global_loger.log(DEBUG, message, __FILE__, __LINE__)
-    #define glog_info(message) global_loger.log(INFO, message, __FILE__, __LINE__)
-    #define glog_warn(message) global_loger.log(WARNING, message, __FILE__, __LINE__)
-    #define glog_error(message) global_loger.log(ERROR, message, __FILE__, __LINE__)
-    #define glog_fatal(message) global_loger.log(FATAL, message, __FILE__, __LINE__)
+    #define glog_debug(message) global_loger.log(DEBUG, message, __FILE__, __LINE__, __func__)
+    #define glog_info(message) global_loger.log(INFO, message, __FILE__, __LINE__, __func__)
+    #define glog_warn(message) global_loger.log(WARNING, message, __FILE__, __LINE__, __func__)
+    #define glog_error(message) global_loger.log(ERROR, message, __FILE__, __LINE__, __func__)
+    #define glog_fatal(message) global_loger.log(FATAL, message, __FILE__, __LINE__, __func__)
 
     // <-- Global log Utilites -->
     #define set_global_format(new_format) global_loger.set_fromat(new_format)
     #define set_global_output_type(new_type) global_loger.set_output_type(new_type)
-    #define set_global_output_path(new_path) global_loger.set_output_path(new_path)
 
 } // namespace nyan_log
 
