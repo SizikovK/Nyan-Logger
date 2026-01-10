@@ -13,9 +13,6 @@ namespace nyan_log {
 
     class Logger {
     private:
-        // Generate File Name
-        std::string generate_file_name();
-
         // Write to file
         void write_to_file(const std::string& message);
 

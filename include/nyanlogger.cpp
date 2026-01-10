@@ -9,13 +9,18 @@ using namespace nyan_log;
 namespace fs = std::filesystem;
 //using namespace std;
 
-// Generate File Name
-std::string Logger::generate_file_name() {
+
+// Generate Time and Date
+std::string generate_time(const char* str) {
+    // для файла "log_%d-%m-%Y_%H-%M-%S.txt"
+    // для даты "%H:%M:%S"
+    // для времени "%d-%m-%Y"
+
     std::time_t now = std::time(nullptr);
     std::tm* local_time = std::localtime(&now);
 
     std::ostringstream file_name;
-    file_name << std::put_time(local_time, "log_%d-%m-%Y_%H-%M-%S.txt");
+    file_name << std::put_time(local_time, str);
 
     return file_name.str();
 }
@@ -96,7 +101,7 @@ Logger::Logger(const std::string& new_format, Output_Type type, const std::strin
     type_ = type;
 
     fs::create_directories(dir);
-    fs::path file_path = fs::path(dir) / generate_file_name();
+    fs::path file_path = fs::path(dir) / generate_time("log_%d-%m-%Y_%H-%M-%S.txt");
 
     file_.open(file_path, std::ios::out);
     if (!file_.is_open()) {
@@ -126,21 +131,13 @@ std::string Logger::log_formatting(Log_Levels level, const std::string &message,
             continue; 
         }
 
-        switch (format_[ i+ 1]) {
+        switch (format_[i + 1]) {
             case 'T': {
-                std::time_t now = std::time(nullptr);
-                std::tm* local_time = std::localtime(&now);
-                std::ostringstream time;
-                time << std::put_time(local_time, "%H:%M:%S");
-                result += time.str();
+                result += generate_time("%H:%M:%S");
                 break;
             }
             case 'D': {
-                std::time_t now = std::time(nullptr);
-                std::tm* local_time = std::localtime(&now);
-                std::ostringstream date;
-                date << std::put_time(local_time, "%d-%m-%Y");
-                result += date.str();
+                result += generate_time("%d-%m-%Y");
                 break;
             }
             case 'F':
@@ -152,9 +149,9 @@ std::string Logger::log_formatting(Log_Levels level, const std::string &message,
             case 'M':
                 result += message;
                 break;
-            case 't':
-                result += 't';
-                break;
+            case 't':          // ЕБАНАЯ МНОГОПОТОЧНООООООООООООООСТЬ
+                result += 't'; // ЕБАНАЯ МНОГОПОТОЧНООООООООООООООСТЬ
+                break;         // ЕБАНАЯ МНОГОПОТОЧНООООООООООООООСТЬ
             case 'f':
                 result += func;
                 break;
