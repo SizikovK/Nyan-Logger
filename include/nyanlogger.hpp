@@ -4,9 +4,7 @@
 #include <iostream>
 #include <fstream>
 
-
-
-namespace nyan_log {
+namespace nyanlog {
 
     enum Log_Levels { DEBUG, INFO, WARNING, ERROR, FATAL };
     enum class Output_Type { FILE, LINE, ALL };
@@ -70,14 +68,11 @@ namespace nyan_log {
     };
 
     // <-- Log Level -->
-    #define DEBUG nyan_log::DEBUG
-    #define INFO nyan_log::INFO
-    #define WARNING nyan_log::WARNING
-    #define ERROR nyan_log::ERROR
-    #define FATAL nyan_log::FATAL
-
-
-    /* <======= HANDMADE LOGER OBJECT =======> */
+    #define DEBUG nyanlog::DEBUG
+    #define INFO nyanlog::INFO
+    #define WARNING nyanlog::WARNING
+    #define ERROR nyanlog::ERROR
+    #define FATAL nyanlog::FATAL
 
     // <-- Log Message -->
     #define log_msg(loger, level, message) loger.log(level, message, __FILE__, __LINE__, __func__)
@@ -89,24 +84,7 @@ namespace nyan_log {
     #define log_fatal(loger, message) loger.log(FATAL, message, __FILE__, __LINE__, __func__)
 
 
-    /* <======= GLOBAL LOGER OBJECT =======> */
-
-    Logger global_logger("[%T] [%f/%L]: %M\n", Output_Type::LINE);
-
-    // <-- Global Log Message -->
-    #define glog_msg(level, message) global_loger.log(level, message, __FILE__, __LINE__, __func__)
-
-    #define glog_debug(message) global_loger.log(DEBUG, message, __FILE__, __LINE__, __func__)
-    #define glog_info(message) global_loger.log(INFO, message, __FILE__, __LINE__, __func__)
-    #define glog_warn(message) global_loger.log(WARNING, message, __FILE__, __LINE__, __func__)
-    #define glog_error(message) global_loger.log(ERROR, message, __FILE__, __LINE__, __func__)
-    #define glog_fatal(message) global_loger.log(FATAL, message, __FILE__, __LINE__, __func__)
-
-    // <-- Global log Utilites -->
-    #define set_global_format(new_format) global_loger.set_fromat(new_format)
-    #define set_global_output_type(new_type) global_loger.set_output_type(new_type)
-
-} // namespace nyan_log
+} // namespace nyanlog
 
 
 #endif // NYAN_LOGGER_HPP
