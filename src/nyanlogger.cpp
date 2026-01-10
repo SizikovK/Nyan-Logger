@@ -1,4 +1,4 @@
-#include "nyanlogger.hpp"
+#include "nyanlogger/nyanlogger.hpp"
 #include <ctime>
 #include <stdexcept>
 #include <filesystem>
@@ -166,7 +166,7 @@ namespace nyanlog {
             }
             ++i;
         }
-        return result;
+        return result + '\n';
     }
 
     // Writes to a file or to the console depending on the input type

@@ -59,7 +59,7 @@ namespace nyanlog {
         // # - Line number
 
         //[18:33:32] [main/DEBUG] Hello world
-        std::string format_ = "[%T] [%f/%L]: %M\n";  // <- default format
+        std::string format_ = "[%T] [%f/%L]: %M";  // <- default format
         Log_Levels level_ = DEBUG;                   // <- default level
 
         Output_Type type_ = Output_Type::LINE;

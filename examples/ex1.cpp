@@ -17,12 +17,12 @@ using namespace nyanlog;
 */
 
 int main() {
-    Logger log("%M\n", Output_Type::LINE);   //  <--- Output_Type::LINE
+    Logger log("%M", Output_Type::LINE);   //  <--- Output_Type::LINE
 
     log_msg(log, INFO , "A simple example of using Nyan Logger.");
 
     // If you want to change the message format, use the set_format("new format")
-    log.set_fromat("[%T] [%D] {%L} %M (line: %#)\n");  // <-- /n at the end of the line
+    log.set_fromat("[%T] [%D] {%L} %M (line: %#)");
 
     // Output: [local time] [local date] {LEVEL} Your message (line)
 

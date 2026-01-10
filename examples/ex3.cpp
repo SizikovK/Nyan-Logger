@@ -22,13 +22,13 @@ using namespace nyanlog;
 */
 
 int main() {
-    Logger log("%M\n", Output_Type::ALL, "examples/logs/");   //  <--- Output_Type::ALL
+    Logger log("%M", Output_Type::ALL, "examples/logs/");   //  <--- Output_Type::ALL
     // If you use Output_Type::ALL, be sure to specify the path where the logs folder will appear.
 
     log_msg(log, INFO , "A simple example of using Nyan Logger.");
 
     // If you want to change the message format, use the set_format("new format")
-    log.set_fromat("[%T] [%D] {%L} %M (line: %#)\n");  // <-- /n at the end of the line
+    log.set_fromat("[%T] [%D] {%L} %M (line: %#)");
 
     // Output: [local time] [local date] {LEVEL} Your message (line)
 
