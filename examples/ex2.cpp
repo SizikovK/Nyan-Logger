@@ -37,11 +37,5 @@ int main() {
 
     // The file log_[date]_[time].txt should appear
 
-
-    // You can also change the output type
-    log.set_output_type(Output_Type::LINE);
-
-    log_msg(log, INFO , "MEOW MEOW MEOW");
-
     return 0;
 }

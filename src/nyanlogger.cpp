@@ -4,10 +4,7 @@
 #include <filesystem>
 #include <fstream>
 
-
-
 namespace fs = std::filesystem;
-//using namespace std;
 
 namespace nyanlog {
 
@@ -25,10 +22,6 @@ namespace nyanlog {
 
         return file_name.str();
     }
-
-    std::time_t now = std::time(nullptr);
-    std::tm* local_time = std::localtime(&now);
-
 
     // Write to file
     void Logger::write_to_file(const std::string& message) {
@@ -150,9 +143,9 @@ namespace nyanlog {
                 case 'M':
                     result += message;
                     break;
-                case 't':          // ЕБАНАЯ МНОГОПОТОЧНООООООООООООООСТЬ
-                    result += 't'; // ЕБАНАЯ МНОГОПОТОЧНООООООООООООООСТЬ
-                    break;         // ЕБАНАЯ МНОГОПОТОЧНООООООООООООООСТЬ
+                case 't':                    // ЕБАНАЯ МНОГОПОТОЧНООООООООООООООСТЬ
+                    result += "Hello Kitty"; // ЕБАНАЯ МНОГОПОТОЧНООООООООООООООСТЬ
+                    break;                   // ЕБАНАЯ МНОГОПОТОЧНООООООООООООООСТЬ
                 case 'f':
                     result += func;
                     break;
@@ -186,13 +179,4 @@ namespace nyanlog {
         }
         format_ = new_format;
     }
-
-    // Set new output time (FILE, LINE, ALL(FILE & LINE))
-    void Logger::set_output_type(Output_Type new_type) {
-        if(new_type != Output_Type::LINE && new_type != Output_Type::FILE && new_type != Output_Type::ALL) {
-            throw std::invalid_argument("Use FILE / LINE / ALL");
-        }
-        type_ = new_type;
-    }
-
 }

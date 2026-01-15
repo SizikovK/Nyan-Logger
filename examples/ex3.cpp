@@ -32,19 +32,12 @@ int main() {
 
     // Output: [local time] [local date] {LEVEL} Your message (line)
 
-
     log_debug(log, "This is Debug level baaa");               // default level: DEBUG
     log_info(log, "This is Info level beee");                 // default level: INFO
     log_warn(log, "ALARM ALARM WARNING LEVEL");               // default level: WARNING
     log_error(log, "This is just error, don't worry");        // default level: ERROR
 
     // The file log_[date]_[time].txt should appear
-
-
-    // You can also change the output type
-    log.set_output_type(Output_Type::LINE);
-
-    log_msg(log, INFO , "MEOW MEOW MEOW");
 
     return 0;
 }

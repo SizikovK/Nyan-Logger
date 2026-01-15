@@ -45,9 +45,6 @@ namespace nyanlog {
         // Set new message format
         void set_fromat(std::string new_format);
 
-        // Set new output time (FILE, LINE, ALL(FILE & LINE))
-        void set_output_type(Output_Type new_type);
-           
     private:
         // T - Time
         // D - Date
@@ -76,15 +73,12 @@ namespace nyanlog {
 
     // <-- Log Message -->
     #define log_msg(loger, level, message) loger.log(level, message, __FILE__, __LINE__, __func__)
-
     #define log_debug(loger, message) loger.log(DEBUG, message, __FILE__, __LINE__, __func__)
     #define log_info(loger, message) loger.log(INFO, message, __FILE__, __LINE__, __func__)
     #define log_warn(loger, message) loger.log(WARNING, message, __FILE__, __LINE__, __func__)
     #define log_error(loger, message) loger.log(ERROR, message, __FILE__, __LINE__, __func__)
     #define log_fatal(loger, message) loger.log(FATAL, message, __FILE__, __LINE__, __func__)
 
-
 } // namespace nyanlog
-
 
 #endif // NYAN_LOGGER_HPP
